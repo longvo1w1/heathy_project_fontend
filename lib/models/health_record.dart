@@ -18,8 +18,6 @@ class HealthRecord {
     this.bloodSugar,
     required this.createdAt,
   });
-
-  // Chuyển đổi từ JSON (API trả về) sang đối tượng Dart
   factory HealthRecord.fromJson(Map<String, dynamic> json) {
     return HealthRecord(
       id: json['_id'],

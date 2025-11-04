@@ -18,14 +18,13 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
 
-  // <-- 2. THÊM TAB MỚI VÀO DANH SÁCH
   final List<Widget> _tabs = [
     const DashboardTab(),
     const RecordsTab(),
     const RemindersTab(),
     const StatisticsTab(),
     const WorkoutsTab(),
-    const ChatbotTab(), // Tab AI Coach
+    const ChatbotTab(),
   ];
 
   @override
