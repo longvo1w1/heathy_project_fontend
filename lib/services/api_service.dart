@@ -128,7 +128,7 @@ class ApiService {
   Future<Map<String, dynamic>> sendMessageToBot(String message) async {
     final response = await http.post(
       Uri.parse('$kBaseUrl/chat/handleChatMessage'),
-      headers: await _getAuthHeaders(), // Gửi kèm token
+      headers: await _getAuthHeaders(),
       body: jsonEncode({'message': message}),
     );
     if (response.statusCode == 200) return jsonDecode(response.body);
@@ -136,8 +136,8 @@ class ApiService {
   }
   Future<Map<String, dynamic>> getAIAnalysis() async {
     final response = await http.get(
-      Uri.parse('$kBaseUrl/analysis'), // Gọi API mới
-      headers: await _getAuthHeaders(), // Gửi kèm token
+      Uri.parse('$kBaseUrl/analysis'), 
+      headers: await _getAuthHeaders(),
     );
     if (response.statusCode == 200) return jsonDecode(response.body);
     throw Exception('Lỗi khi tạo phân tích');
