@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:heathy_app/screens/tabs/chatbot_tab.dart'; // <-- 1. IMPORT TAB MỚI
+import 'package:heathy_app/screens/tabs/chatbot_tab.dart';
 import 'package:heathy_app/screens/tabs/dashboard_tab.dart';
 import 'package:heathy_app/screens/tabs/records_tab.dart';
 import 'package:heathy_app/screens/tabs/reminders_tab.dart';
@@ -7,6 +7,9 @@ import 'package:heathy_app/screens/tabs/statistics_tab.dart';
 import 'package:heathy_app/screens/tabs/workouts_tab.dart';
 import 'package:provider/provider.dart';
 import '../providers/app_provider.dart';
+
+// --- 1. IMPORT MÀN HÌNH CAMERA MỚI TẠO ---
+import 'package:heathy_app/screens/camera_screen.dart'; 
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -40,6 +43,21 @@ class _MainScreenState extends State<MainScreen> {
         index: _currentIndex,
         children: _tabs,
       ),
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: Colors.teal, 
+        elevation: 4.0, 
+        shape: const CircleBorder(), 
+        child: const Icon(Icons.camera_alt, color: Colors.white),
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const CameraScreen()),
+          );
+        },
+      ),
+      // Vị trí nút: Nằm treo ở giữa thanh menu dưới
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked, 
+
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
         onTap: (index) {
@@ -48,6 +66,8 @@ class _MainScreenState extends State<MainScreen> {
           });
         },
         type: BottomNavigationBarType.fixed,
+        selectedItemColor: Colors.teal, // Màu khi được chọn
+        unselectedItemColor: Colors.grey, // Màu khi chưa chọn
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.dashboard_rounded),
@@ -69,7 +89,6 @@ class _MainScreenState extends State<MainScreen> {
             icon: Icon(Icons.fitness_center_rounded),
             label: 'Tập luyện',
           ),
-          // <-- 3. THÊM NÚT TAB MỚI
           BottomNavigationBarItem(
             icon: Icon(Icons.smart_toy_rounded),
             label: 'AI Coach',
